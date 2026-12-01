@@ -992,6 +992,40 @@
   .start-operation-description { padding:13px 14px; font-size:.84rem; }
   .title-screen { justify-content:center; }
 }
+html:is(.december,.newyear) #welcome-page,html:is(.december,.newyear) .title-screen {background-color:#172b50;}
+html:is(.december,.newyear) #main-page {background:linear-gradient(#dce8f5 0 150px,#f8f4e9 150px);}
+html:is(.december,.newyear) .autumn-leaf {color:#ffe59a !important;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);filter:drop-shadow(0 0 5px #fff2a0);}
+html:is(.december,.newyear) .pixel-mountain,html:is(.december,.newyear) .mountain-right {background:#e3edf7;}
+html:is(.december,.newyear) .pixel-mountain::before,html:is(.december,.newyear) .pixel-mountain::after {background:#b3c9df;box-shadow:none;}
+html:is(.december,.newyear) .pixel-sunflower::after {background:#e9c66a;box-shadow:0 -8px #fff0ae,-8px 0 #e9c66a,8px 0 #e9c66a,0 8px #e9c66a;}
+html:is(.december,.newyear) .game-title {background:#9b343c;box-shadow:inset 4px 4px #d97570,inset -4px -4px #65242e,5px 5px #2b2b2b;}
+html:is(.december,.newyear) .game-title div {color:#fff0bc;}
+html:is(.december,.newyear) .btn-batur {background:#f4d477;}
+html:is(.december,.newyear) #ending-page,html:is(.december,.newyear) .ending-stage {background:#243d64;}
+html:is(.december,.newyear) .ending-ground {background:#dce8f5;}
+html:is(.december,.newyear) .year-banner { position:relative; z-index:3; color:#fff1a8; background:#19264a; border:2px solid #eac66c; box-shadow:3px 3px #10172e; padding:6px 18px; margin:0 0 14px; text-align:center; font-size:14px; }
+html:is(.december,.newyear) .year-banner strong {font-size:24px;color:#ffe17a;}
+
+html.newyear #welcome-page,html.newyear .title-screen {background-color:#a52b32;}
+html.newyear .title-screen {background-image:none;}
+html.newyear .game-title {background:#fff4d6;box-shadow:inset 4px 4px #fff,inset -4px -4px #d6b56b,5px 5px #2b2b2b;}
+html.newyear .game-title div {color:#e9b94e;}
+html.newyear .year-banner {background:#fff4d6;color:#9b343c;border:3px solid #2b2b2b;box-shadow:4px 4px #2b2b2b;}
+html.newyear .year-banner strong {color:#9b343c;}
+html.newyear .pixel-mountain,html.newyear .mountain-right {background:linear-gradient(to bottom,#fff 0 35%,#506b89 35%);}
+html.newyear .pixel-mountain::before,html.newyear .pixel-mountain::after {display:none;}
+html.newyear .pixel-sunflower {width:48px;height:72px;background:linear-gradient(to top,#b68b4e 0 25%,transparent 25%);}
+html.newyear .pixel-sunflower::before {left:8px;bottom:18px;width:8px;height:44px;background:#39845b;box-shadow:12px -10px #39845b,24px 5px #39845b;}
+html.newyear .pixel-sunflower::after {left:8px;top:8px;width:8px;height:5px;background:#e5d6a0;box-shadow:12px -10px #e5d6a0,24px 5px #e5d6a0;}
+html.newyear .pixel-ground {background:repeating-linear-gradient(90deg,#d5b36a 0 24px,#f0dba0 24px 48px);border-top:4px solid #2b2b2b;}
+html.newyear .pixel-ground::after {display:none;}
+html.newyear #main-page {background:#f8efdc;}
+html.newyear .app-header {background:#a52b32;color:#ffe6a2;border-bottom-color:#d5b36a;}
+html.newyear #ending-page,html.newyear .ending-stage {background:#a52b32;}
+html.newyear .ending-ground {background:#d5b36a;}
+
+
+.year-banner[hidden]{display:none!important;}
 </style>
   </head>
     <body>
@@ -1017,7 +1051,7 @@
         <div class="game-hud">
           <div>BATUR<br><span>000000</span></div>
           <div>WORLD<br><span>1-1</span></div>
-          <div>TIME<br><span>000</span></div>
+          <div><span id="season-hud-label">TIME</span><br><span id="season-hud-value">000</span></div>
         </div>
 
         <div class="game-title">
@@ -1026,6 +1060,7 @@
         </div>
 
         <div class="game-subtitle">引き継ぎフォーム</div>
+<div class="year-banner" id="season-banner" hidden></div>
 
         <div class="start-panel">
           <input type="date" id="targetDate" class="form-control text-center mb-2">
@@ -1050,7 +1085,8 @@
         <div class="pixel-sunflower sunflower-left"></div>
         <div class="pixel-sunflower sunflower-right"></div>
         <div class="title-runner">
-          <span class="runner-bubble">来ました繁忙期!みんなで乗り越えましょう★</span>
+          <span class="runner-bubble" id="season-message">冬もすぐそこに…❄
+          </span>
         </div>
         <div class="pixel-ground"></div>
       </div>
@@ -1118,7 +1154,7 @@
 
         <div class="batur-card text-center ending-card">
           <div class="batur-logo-text" style="font-size:1.5rem; letter-spacing:3px; margin-bottom:10px;">THANK YOU</div>
-          <p class="mb-4 text-center">引き継ぎ報告ありがとうございます！<br>お疲れ様でした！</p>
+          <p class="mb-4 text-center">引き継ぎ報告ありがとうございます！<br><span id="season-ending">お疲れ様でした！</span></p>
           <button class="btn btn-batur w-100" onclick="location.reload()">新しい報告を作成</button>
         </div>
       </div>
@@ -1638,5 +1674,23 @@
       </div>
     </div>
     <div id="iris-transition"></div>
-  </body>
+  <script>
+function updateSeason(){
+ const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date());
+ const v=Object.fromEntries(parts.map(p=>[p.type,p.value]));
+ const y=+v.year,m=+v.month,d=+v.day;
+ const dec=m===12, ny=m===1&&d<=3;
+ document.documentElement.classList.toggle('december',dec);
+ document.documentElement.classList.toggle('newyear',ny);
+ const banner=document.getElementById('season-banner');
+ banner.hidden=!(dec||ny);
+ banner.innerHTML=dec?`✦ 今年もあと <strong>${31-d}</strong> 日 ✦`:ny?`✦ <strong>謹賀新年</strong> ✦<br>HAPPY NEW YEAR ${y}`:'';
+ document.getElementById('season-hud-label').textContent=dec?'YEAR END':ny?'NEW YEAR':'TIME';
+ document.getElementById('season-hud-value').textContent=dec||ny?String(y):'000';
+ document.getElementById('season-message').textContent=dec?'暖かくしてくださいね！':ny?'今年もよろしくお願いします！':'冬もすぐそこに…❄';
+ const ending=document.getElementById('season-ending'); if(ending) ending.textContent=ny?'今年もよろしくお願いします！':'お疲れ様でした！';
+}
+updateSeason();setInterval(updateSeason,30000);document.addEventListener('visibilitychange',updateSeason);
+</script>
+</body>
 </html>
